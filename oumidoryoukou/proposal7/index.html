@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<script src="_auth.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no,email=no,address=no,date=no">
+<title>ご提案7 デジタル化・AI活用｜画面モックアップ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--red:#c50000;--ink:#1a1a1a;--bg:#f4f4f2;--line:#ddd;--gray:#555;--green:#2a7d4f}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;min-width:0}
+button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}
+input,select,textarea{font:inherit;color:inherit}
+.note{background:#fff;border-bottom:1px solid var(--line);font-size:12px;color:#666;padding:8px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.note b{color:var(--red);letter-spacing:.06em}
+.top{background:var(--ink);color:#fff;display:flex;align-items:center;gap:6px;padding:0 24px;height:60px;position:sticky;top:0;z-index:20}
+.top .app{font-weight:700;font-size:17px;margin-right:22px;white-space:nowrap}
+.top .app small{font-weight:400;opacity:.55;font-size:12px;margin-left:8px}
+.nav{display:flex;height:100%}
+.nav button{height:100%;padding:0 18px;color:#aaa;border-bottom:3px solid transparent;white-space:nowrap}
+.nav button.on{color:#fff;border-bottom-color:var(--red);font-weight:700}
+.top .me{margin-left:auto;font-size:13px;opacity:.75;white-space:nowrap}
+.view{display:none;padding:24px;max-width:1280px;margin:0 auto}
+.view.on{display:block}
+/* ---------- タイムライン ---------- */
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.bar h2{font-size:22px;margin-right:8px}
+.tab{padding:6px 14px;border:2px solid #ccc;background:#fff;font-size:14px}
+.tab.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.wk{display:flex;align-items:center;gap:4px;margin-left:8px}
+.wk button{border:1px solid #ccc;background:#fff;width:30px;height:30px}
+.wk span{font-size:14px;padding:0 8px;white-space:nowrap}
+.add{margin-left:auto;background:var(--ink);color:#fff;padding:8px 16px;font-weight:700;font-size:14px}
+.lg{display:flex;gap:14px;font-size:12px;color:#666;margin:-6px 0 10px;flex-wrap:wrap}
+.lg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid{display:grid;grid-template-columns:190px repeat(5,minmax(130px,1fr));background:#fff;border:1px solid var(--line);min-width:860px}
+.grid>div{border-bottom:1px solid #e6e6e6;border-right:1px solid #eee;min-height:78px;padding:7px;position:relative}
+.grid .h{min-height:40px;font-size:13px;color:#666;text-align:center;background:#fafafa;font-weight:700;display:flex;align-items:center;justify-content:center}
+.grid .h.today{color:var(--red)}
+.grid .c{font-weight:700;display:flex;flex-direction:column;justify-content:center;cursor:pointer;text-align:left}
+.grid .c:hover{background:#faf6f6}
+.grid .c small{font-weight:400;font-size:12px;color:#888}
+.grid .cell:hover{background:#fcfcfc}
+.v{display:block;width:100%;text-align:left;padding:5px 8px;font-size:13px;margin-bottom:4px;border-left:4px solid var(--red);background:#fbeaea;line-height:1.35;transition:transform .15s}
+.v:hover{transform:translateX(2px)}
+.v.b{border-color:var(--gray);background:#eee}.v.d{border-color:var(--green);background:#e6f3ec}
+.v.new{animation:pop .6s}
+@keyframes pop{0%{box-shadow:0 0 0 0 rgba(197,0,0,.6)}100%{box-shadow:0 0 0 10px rgba(197,0,0,0)}}
+.v small{display:block;color:#777;font-size:11px}
+.warn{position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
+.al{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);padding:14px 16px}
+.al.g{border-left-color:var(--gray)}.al.ok{border-left-color:var(--green)}
+.al .k{font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:700}
+.al.g .k{color:var(--gray)}.al.ok .k{color:var(--green)}
+.al b{display:block;font-size:15px;margin:2px 0 4px}.al p{font-size:13px;color:#444}
+.al .act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{background:var(--red);color:#fff;font-weight:700;padding:7px 14px;font-size:13px}
+.btn.line{background:#fff;color:var(--ink);border:1px solid #bbb}
+.btn.big{display:block;width:100%;padding:13px;font-size:16px}
+.btn:disabled{opacity:.4;cursor:default}
+/* パネル */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.mask.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.panel.on{transform:none}
+.panel header{background:var(--ink);color:#fff;padding:16px 20px;display:flex;align-items:flex-start;gap:10px}
+.panel header .t{flex:1}
+.panel header small{display:block;opacity:.6;font-size:12px}
+.panel header b{font-size:18px}
+.panel header button{color:#fff;font-size:22px;line-height:1}
+.panel .bd{padding:20px;overflow-y:auto;flex:1}
+.row{display:grid;grid-template-columns:90px 1fr;gap:6px 10px;font-size:14px;margin-bottom:16px}
+.row dt{color:#888;font-size:12px;padding-top:2px}
+.sec{font-size:12px;font-weight:700;letter-spacing:.08em;color:#888;margin:18px 0 8px;border-top:1px solid #eee;padding-top:14px}
+.hist{list-style:none;border-left:2px solid #e3e3e3;margin-left:5px}
+.hist li{position:relative;padding:0 0 12px 16px;font-size:13px}
+.hist li:before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;background:#fff;border:2px solid #bbb;border-radius:50%}
+.hist li.fu:before{border-color:var(--red);background:var(--red)}
+.hist li span{color:#888;font-size:12px;margin-right:6px}
+.ai{background:#faf6f6;border:1px solid #efd9d9;padding:12px 14px;font-size:13px;margin-top:8px}
+.ai b{color:var(--red);font-size:12px;display:block;letter-spacing:.06em}
+.f{margin-bottom:14px}.f label{display:block;font-size:12px;color:#666;margin-bottom:4px;font-weight:700}
+.f input,.f select,.f textarea{width:100%;border:2px solid #ccc;padding:8px 10px;background:#fff;font-size:14px;border-radius:0}
+.f textarea{height:120px;resize:vertical;line-height:1.6}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:2px solid #ccc;padding:5px 10px;font-size:13px;background:#fff}
+.seg button.on{border-color:var(--red);background:#fbeaea;color:var(--red);font-weight:700}
+/* ---------- 資料づくり ---------- */
+.dwrap{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);padding:20px}
+.box h3{font-size:14px;color:#666;margin-bottom:12px}
+.hd{display:flex;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}.hd h3{font-size:20px}
+.hd .st{margin-left:auto;font-size:13px;font-weight:700;color:#888}
+.hd .st.ok{color:var(--green)}
+.steps{list-style:none;background:#fff;border:1px solid var(--line);padding:18px 20px;font-size:14px}
+.steps li{padding:5px 0 5px 26px;position:relative;color:#aaa}
+.steps li:before{content:"";position:absolute;left:0;top:9px;width:14px;height:14px;border:2px solid #ccc;border-radius:50%}
+.steps li.run{color:var(--ink)}
+.steps li.run:before{border-color:var(--red);border-right-color:transparent;animation:sp .7s linear infinite}
+.steps li.done{color:var(--ink)}
+.steps li.done:before{border-color:var(--green);background:var(--green)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{border:2px dashed #d5d5d5;padding:60px 20px;text-align:center;color:#999;font-size:14px}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.s{background:#fff;border:1px solid var(--line);aspect-ratio:16/9;padding:12px 14px;display:flex;flex-direction:column;text-align:left;overflow:hidden;position:relative;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s,border-color .15s}
+.s.in{opacity:1;transform:none}
+.s:hover{border-color:var(--red)}
+.s .n{font-size:11px;color:var(--red);font-weight:700}
+.s b{font-size:14px;line-height:1.35;margin:2px 0 6px}
+.s ul{font-size:11px;color:#555;padding-left:14px;line-height:1.5}
+.s .ph{flex:1;background:repeating-linear-gradient(45deg,#e9e9e9 0 8px,#e2e2e2 8px 16px);margin-top:4px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#888;min-height:30px}
+.s.cover{background:var(--ink);color:#fff;justify-content:flex-end}
+.s.cover .n{color:#ff8a8a}.s.cover b{font-size:17px}.s.cover small{opacity:.6;font-size:11px}
+.s.cover:before{content:"";position:absolute;left:14px;top:14px;width:26px;height:4px;background:var(--red)}
+.chk{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);padding:12px 16px;font-size:13px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chk.ok{border-left-color:var(--green)}
+.chk p{flex:1;min-width:200px}.chk b{display:block;font-size:14px}
+/* 拡大 */
+.zoom{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.6)}
+.zoom.on{display:flex}
+.zoom .s{width:min(900px,100%);opacity:1;transform:none;padding:36px 44px;cursor:default}
+.zoom .s .n{font-size:14px}.zoom .s b{font-size:30px;margin:6px 0 18px}.zoom .s ul{font-size:17px;line-height:1.9}.zoom .s .ph{font-size:14px}
+.zoom .s.cover b{font-size:40px}.zoom .s.cover small{font-size:15px}
+.zoom .s.cover:before{left:44px;top:36px;width:50px;height:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;font-size:13px;opacity:0;transition:.25s;z-index:70;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){
+  .grid{grid-template-columns:130px repeat(5,minmax(120px,1fr));min-width:730px}
+  .grid>.c,.grid>.h:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:2px 0 0 #e6e6e6}
+  .grid>.h:first-child{background:#fafafa}
+  .grid .c{font-size:13px}
+  .view{padding:16px}
+  .top{padding:0 12px}.top .app small,.top .me{display:none}.top .app{margin-right:6px;font-size:15px}
+  .nav button{padding:0 10px;font-size:13px}
+  .dwrap{grid-template-columns:1fr}
+  .add{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="note"><b>ご提案7　デジタル化・AI活用</b>画面モックアップ（動作見本）。取引先・担当者・日付はすべて架空です。操作しても保存はされません。</div>
+<div class="top">
+  <div class="app">営業ノート<small>近江度量衡 営業部</small></div>
+  <nav class="nav">
+    <button data-v="tl" class="on">取引先タイムライン</button>
+    <button data-v="doc">商談準備</button>
+  </nav>
+  <div class="me">ログイン中：山田（営業部）</div>
+</div>
+
+<!-- ===== 活用イメージ1 取引先タイムライン ===== -->
+<section class="view on" id="v-tl">
+  <div class="bar">
+    <h2>今週の予定</h2>
+    <button class="tab on" data-mode="cust">取引先ごと</button>
+    <button class="tab" data-mode="staff">担当者ごと</button>
+    <div class="wk"><button id="wkPrev" aria-label="前の週">‹</button><span id="wkLabel"></span><button id="wkNext" aria-label="次の週">›</button></div>
+    <button class="add" id="addBtn">＋ 予定を入れる</button>
+  </div>
+  <div class="lg"><span><i style="background:var(--red)"></i>訪問</span><span><i style="background:var(--gray)"></i>打ち合わせ・商談</span><span><i style="background:var(--green)"></i>納品・点検・契約</span><span>行の名前を押すと取引先カード、予定を押すと詳細が開きます</span></div>
+  <div class="scroll"><div class="grid" id="grid"></div></div>
+  <div class="alerts" id="alerts"></div>
+</section>
+
+<!-- ===== 活用イメージ2 商談準備 ===== -->
+<section class="view" id="v-doc">
+  <div class="dwrap">
+    <div class="box">
+      <h3>製品情報と商談メモから、お客様別の資料をつくります</h3>
+      <div class="f"><label>お客様</label><select id="dCust"></select></div>
+      <div class="f"><label>ご紹介する製品</label><div class="seg" id="dProd"></div></div>
+      <div class="f"><label>前回までのお話（メモ）</label><textarea id="dMemo"></textarea></div>
+      <div class="f"><label>資料の雰囲気</label><div class="seg" id="dTone"><button class="on" data-t="std">標準</button><button data-t="short">短め（4枚）</button></div></div>
+      <button class="btn big" id="mkBtn">資料をつくる</button>
+    </div>
+    <div>
+      <div class="hd"><h3 id="dTitle">できあがった資料（案）</h3><span class="st" id="dSt">まだ作成していません</span></div>
+      <div id="dOut"><div class="empty">左でお客様と製品を選んで「資料をつくる」を押してください。<br>製品カタログ・過去の商談メモ・導入事例から、下書きを自動で組み立てます。</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="mask" id="mask"></div>
+<aside class="panel" id="panel"><header><div class="t"><small id="pSub"></small><b id="pTitle"></b></div><button id="pClose" aria-label="閉じる">×</button></header><div class="bd" id="pBody"></div></aside>
+<div class="zoom" id="zoom"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+/* ---------------- 架空データ ---------------- */
+const STAFF=['山田','佐藤','鈴木','田中'];
+const CUST=[
+ {id:'A',name:'A農業協同組合',dept:'選果場',prod:'選果ライン',since:'2014年',next:'定期点検 12/18',hist:[['2026/10/02','選果ラインの増設について相談（佐藤）'],['2026/08/21','定期点検（サービス課）'],['2026/06/11','秋の繁忙期前の打ち合わせ（山田）']],memo:'・秋の選果量が昨年より約1割増\n・ライン増設を来期に検討中\n・点検時に計量の誤差の相談あり'},
+ {id:'B',name:'B製作所',dept:'生産技術課',prod:'原料計量システム',since:'2019年',next:'見積提出 12/19',hist:[['2026/11/20','原料計量の自動化について初回ヒアリング（鈴木）'],['2026/11/05','展示会で名刺交換（鈴木）']],memo:'・原料の投入量を人が記録している\n・自動化して記録をデータで残したい\n・予算は来年度4月から'},
+ {id:'C',name:'C食品',dept:'工場管理部',prod:'トラックスケール',since:'2021年',next:'納品・設置 12/17',hist:[['2026/11/12','設置場所の現地確認（田中）'],['2026/10/01','ご発注（田中）']],memo:'・入出荷の計量を1日80台\n・夜間も無人で計量したい'},
+ {id:'D',name:'D化学',dept:'製造部',prod:'薬品計量装置',since:'2017年',next:'訪問 12/18',hist:[['2026/11/27','オンラインで現状のお困りごと（田中）'],['2026/09/09','既存装置の保守（サービス課）']],memo:'・原料の手計量に時間がかかっている\n・計量記録を紙で残している\n・来年度にライン増設の予定'},
+ {id:'E',name:'E精米所',dept:'',prod:'フルオートドライヤー',since:'2012年',next:'保守契約の更新 12/19',hist:[['2025/12/18','保守契約を更新（鈴木）'],['2026/09/30','乾燥機の点検（サービス課）']],memo:'・保守契約は毎年12月更新\n・古い乾燥機の入れ替えを検討中'},
+ {id:'F',name:'F青果',dept:'集荷場',prod:'選果ライン',since:'2016年',next:'改造のご相談 12/18',hist:[['2026/11/14','カメラ選別の追加について（佐藤）']],memo:'・等級分けを人の目で行っている\n・カメラで選別できないか相談'}
+];
+const TYPES={v:'訪問',b:'打ち合わせ・商談',d:'納品・点検・契約'};
+// 週0 = 12/15〜19、週1 = 12/22〜26
+let EV=[
+ {w:0,d:1,c:'A',t:'v',ttl:'訪問',s:'山田',memo:'増設の概算をお持ちする'},
+ {w:0,d:1,c:'A',t:'v',ttl:'訪問',s:'佐藤',memo:'カメラ選別の資料をお持ちする'},
+ {w:0,d:3,c:'A',t:'d',ttl:'定期点検',s:'サービス課',memo:''},
+ {w:0,d:0,c:'B',t:'b',ttl:'仕様打ち合わせ',s:'鈴木',memo:'計量の流れを図で確認'},
+ {w:0,d:4,c:'B',t:'v',ttl:'見積提出',s:'鈴木',memo:''},
+ {w:0,d:2,c:'C',t:'d',ttl:'納品・設置',s:'田中',memo:'夜間の無人計量の設定まで'},
+ {w:0,d:1,c:'D',t:'b',ttl:'オンライン商談',s:'田中',memo:''},
+ {w:0,d:3,c:'D',t:'v',ttl:'訪問',s:'田中',memo:'ご提案資料をお持ちする'},
+ {w:0,d:4,c:'E',t:'d',ttl:'保守契約の更新',s:'鈴木',memo:''},
+ {w:0,d:0,c:'F',t:'v',ttl:'訪問',s:'佐藤',memo:''},
+ {w:0,d:3,c:'F',t:'b',ttl:'改造のご相談',s:'佐藤',memo:''},
+ {w:1,d:0,c:'B',t:'b',ttl:'見積の説明',s:'鈴木',memo:''},
+ {w:1,d:1,c:'C',t:'d',ttl:'納品後の確認',s:'田中',memo:''},
+ {w:1,d:2,c:'A',t:'v',ttl:'訪問',s:'山田',memo:''},
+ {w:1,d:3,c:'D',t:'b',ttl:'社内検討の結果伺い',s:'田中',memo:''}
+];
+const WEEKS=[{lab:'12月15日（月）〜19日（金）',days:['15 月','16 火','17 水','18 木','19 金'],md:[15,16,17,18,19],today:0},
+             {lab:'12月22日（月）〜26日（金）',days:['22 月','23 火','24 水','25 木','26 金'],md:[22,23,24,25,26],today:-1}];
+const PRODUCTS=['薬品計量装置','粉体原料計量システム','計量配合プラント','トラックスケール','選果ライン','フルオートドライヤー','キャリスター'];
+let mode='cust',week=0,resolved={};
+
+const $=s=>document.querySelector(s);
+const cust=id=>CUST.find(c=>c.id===id);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* ---------------- タブ ---------------- */
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+function go(v){document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0)}
+
+/* ---------------- タイムライン ---------------- */
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#wkPrev').onclick=()=>{if(week>0){week--;render()}};
+$('#wkNext').onclick=()=>{if(week<WEEKS.length-1){week++;render()}else toast('この見本では2週分だけ入っています')};
+
+function conflicts(){ // 同じ取引先・同じ日に訪問が2件以上
+ const m={};EV.forEach((e,i)=>{if(e.w!==week||e.t!=='v')return;const k=e.c+'_'+e.d;(m[k]=m[k]||[]).push(i)});
+ return Object.entries(m).filter(([k,v])=>v.length>1&&!resolved[k+'_'+week]).map(([k,v])=>({k,idx:v}));
+}
+function render(){
+ const W=WEEKS[week];$('#wkLabel').textContent=W.lab;
+ const cf=conflicts();const cfIdx=new Set(cf.flatMap(x=>x.idx));
+ const rows=mode==='cust'?CUST.map(c=>({key:c.id,label:c.name,sub:c.prod,f:e=>e.c===c.id})):
+   [...STAFF,'サービス課'].map(s=>({key:s,label:s,sub:s==='サービス課'?'点検・保守':'営業部',f:e=>e.s===s}));
+ let h='<div class="h"></div>'+W.days.map((d,i)=>`<div class="h${i===W.today?' today':''}">${d}${i===W.today?'（今日）':''}</div>`).join('');
+ rows.forEach(r=>{
+  h+=`<button class="c" data-row="${r.key}">${esc(r.label)}<small>${esc(r.sub)}</small></button>`;
+  for(let d=0;d<5;d++){
+   const evs=EV.map((e,i)=>[e,i]).filter(([e])=>e.w===week&&e.d===d&&r.f(e));
+   const warn=evs.some(([,i])=>cfIdx.has(i));
+   h+=`<div class="cell" data-d="${d}" data-row="${r.key}">`+evs.map(([e,i])=>{
+     const sub=mode==='cust'?e.s:cust(e.c).name;
+     return `<button class="v ${e.t==='v'?'':e.t}${e._new?' new':''}" data-ev="${i}">${esc(e.ttl)}<small>${esc(sub)}</small></button>`}).join('')+(warn?'<span class="warn">!</span>':'')+'</div>';
+  }
+ });
+ $('#grid').innerHTML=h;EV.forEach(e=>delete e._new);
+ // 通知
+ let a='';
+ cf.forEach(x=>{const e=EV[x.idx[0]],c=cust(e.c);const names=x.idx.map(i=>EV[i].s);
+  a+=`<div class="al"><span class="k">重なり</span><b>訪問が重なっています</b><p>${W.md[e.d]}日、${c.name}に${names.map(n=>n+'さん').join('と')}が訪問予定です。どちらかにまとめますか？</p>
+  <div class="act">${names.map((n,j)=>`<button class="btn${j?' line':''}" data-merge="${x.k}" data-keep="${x.idx[j]}">${n}さんにまとめる</button>`).join('')}<button class="btn line" data-ign="${x.k}">このままにする</button></div></div>`});
+ Object.keys(resolved).filter(k=>k.endsWith('_'+week)&&resolved[k]!=='ign').forEach(k=>{a+=`<div class="al ok"><span class="k">対応済み</span><b>訪問を1つにまとめました</b><p>${esc(resolved[k])}</p></div>`});
+ EV.filter(e=>e.w===week&&e.t==='d'&&/契約/.test(e.ttl)).forEach(e=>{a+=`<div class="al g"><span class="k">リマインド</span><b>${cust(e.c).name}の${e.ttl}</b><p>${W.md[e.d]}日が更新日です。担当の${e.s}さんに前日9時にお知らせします。昨年の契約内容は取引先カードから見られます。</p></div>`});
+ const fu=CUST.filter(c=>!EV.some(e=>e.c===c.id&&e.w===week));
+ if(fu.length)a+=`<div class="al g"><span class="k">フォロー</span><b>今週は予定のない取引先</b><p>${fu.map(c=>c.name).join('、')}。前回の連絡からの日数を見て、声かけの候補に出します。</p></div>`;
+ $('#alerts').innerHTML=a;
+}
+$('#grid').addEventListener('click',ev=>{
+ const v=ev.target.closest('[data-ev]');if(v){openEvent(+v.dataset.ev);return}
+ const c=ev.target.closest('.c');if(c){mode==='cust'?openCust(c.dataset.row):openStaff(c.dataset.row);return}
+ const cell=ev.target.closest('.cell');if(cell)openAdd(+cell.dataset.d,cell.dataset.row);
+});
+$('#alerts').addEventListener('click',ev=>{
+ const m=ev.target.closest('[data-merge]');
+ if(m){const k=m.dataset.merge,keep=+m.dataset.keep;const cf=conflicts().find(x=>x.k===k);
+   const drop=cf.idx.filter(i=>i!==keep);const kept=EV[keep];
+   const msg=`${cust(kept.c).name}への${WEEKS[week].md[kept.d]}日の訪問は${kept.s}さんが担当。${drop.map(i=>EV[i].s+'さんの用件（'+(EV[i].memo||'—')+'）').join('、')}を引き継ぎメモに入れました。`;
+   kept.memo=[kept.memo,...drop.map(i=>EV[i].memo)].filter(Boolean).join('／');
+   EV=EV.filter((_,i)=>!drop.includes(i));resolved[k+'_'+week]=msg;render();toast('訪問を1つにまとめました');return}
+ const g=ev.target.closest('[data-ign]');if(g){resolved[g.dataset.ign+'_'+week]='ign';render()}
+});
+
+/* パネル */
+function openPanel(sub,title,body){$('#pSub').textContent=sub;$('#pTitle').textContent=title;$('#pBody').innerHTML=body;$('#panel').classList.add('on');$('#mask').classList.add('on')}
+function closePanel(){$('#panel').classList.remove('on');$('#mask').classList.remove('on')}
+$('#pClose').onclick=closePanel;$('#mask').onclick=closePanel;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanel();$('#zoom').classList.remove('on')}});
+
+function openEvent(i){const e=EV[i],c=cust(e.c),W=WEEKS[e.w];
+ openPanel(TYPES[e.t],`${c.name}　${e.ttl}`,`
+ <dl class="row"><dt>日にち</dt><dd>12月${W.md[e.d]}日（${W.days[e.d].split(' ')[1]}）</dd><dt>担当</dt><dd>${esc(e.s)}</dd><dt>取引先</dt><dd>${c.name}${c.dept?'　'+c.dept:''}</dd><dt>関係する製品</dt><dd>${c.prod}</dd><dt>用件メモ</dt><dd>${esc(e.memo||'—')}</dd></dl>
+ <div class="ai"><b>前回までのやりとり（自動でまとめ）</b>${c.hist.slice(0,2).map(h=>h[0].slice(5)+'　'+h[1]).join('<br>')}</div>
+ <p class="sec">この予定に向けて</p>
+ <button class="btn big" data-mk="${c.id}">この商談の資料をつくる</button>
+ <p style="margin-top:10px"><button class="btn line" data-cust="${c.id}">取引先カードを見る</button></p>`)}
+function openCust(id){const c=cust(id);const evs=EV.filter(e=>e.c===id);
+ openPanel('取引先カード',c.name,`
+ <dl class="row"><dt>部署</dt><dd>${c.dept||'—'}</dd><dt>導入製品</dt><dd>${c.prod}</dd><dt>お取引</dt><dd>${c.since}から</dd><dt>次の予定</dt><dd>${c.next}</dd></dl>
+ <p class="sec">これからの予定</p>
+ <ul class="hist">${evs.map(e=>`<li class="fu"><span>12/${WEEKS[e.w].md[e.d]}</span>${e.ttl}（${e.s}）</li>`).join('')}</ul>
+ <p class="sec">これまでのやりとり</p>
+ <ul class="hist">${c.hist.map(h=>`<li><span>${h[0]}</span>${h[1]}</li>`).join('')}</ul>
+ <div class="ai"><b>メモから読み取れること</b>${esc(c.memo).replace(/\n/g,'<br>')}</div>
+ <p style="margin-top:16px"><button class="btn big" data-mk="${c.id}">この取引先の商談資料をつくる</button></p>`)}
+function openStaff(s){const evs=EV.filter(e=>e.s===s&&e.w===week);
+ openPanel('担当者',s+'さんの今週',`<ul class="hist">${evs.map(e=>`<li class="fu"><span>12/${WEEKS[week].md[e.d]}</span>${cust(e.c).name}　${e.ttl}</li>`).join('')||'<li>予定はありません</li>'}</ul>
+ <div class="ai"><b>移動の目安</b>同じ地域の取引先が続く日は、まとめて回る順番の候補を出します（見本）。</div>`)}
+function openAdd(d,row){const W=WEEKS[week];
+ const cOpt=CUST.map(c=>`<option value="${c.id}"${mode==='cust'&&row===c.id?' selected':''}>${c.name}</option>`).join('');
+ const sOpt=STAFF.map(s=>`<option${mode==='staff'&&row===s?' selected':''}>${s}</option>`).join('');
+ openPanel('予定を入れる','新しい予定',`
+ <div class="f"><label>取引先</label><select id="aC">${cOpt}</select></div>
+ <div class="f"><label>日にち</label><select id="aD">${W.days.map((x,i)=>`<option value="${i}"${i===d?' selected':''}>12月${W.md[i]}日（${x.split(' ')[1]}）</option>`).join('')}</select></div>
+ <div class="f"><label>種類</label><div class="seg" id="aT"><button class="on" data-t="v">訪問</button><button data-t="b">打ち合わせ・商談</button><button data-t="d">納品・点検・契約</button></div></div>
+ <div class="f"><label>担当</label><select id="aS">${sOpt}</select></div>
+ <div class="f"><label>用件メモ</label><input id="aM" placeholder="例：見積の説明"></div>
+ <button class="btn big" id="aOk">予定を入れる</button>
+ <p style="font-size:12px;color:#888;margin-top:10px">同じ取引先・同じ日に別の人の訪問があると、自動でお知らせします。試しに A農業協同組合の16日に入れてみてください。</p>`);
+ document.querySelectorAll('#aT button').forEach(b=>b.onclick=()=>document.querySelectorAll('#aT button').forEach(x=>x.classList.toggle('on',x===b)));
+ $('#aOk').onclick=()=>{const t=$('#aT .on').dataset.t;const m=$('#aM').value.trim();
+  EV.push({w:week,d:+$('#aD').value,c:$('#aC').value,t,ttl:m&&t!=='v'?m:(t==='v'?'訪問':TYPES[t]),s:$('#aS').value,memo:m,_new:1});
+  Object.keys(resolved).forEach(k=>{if(k.startsWith($('#aC').value+'_'+$('#aD').value))delete resolved[k]});
+  closePanel();render();toast('予定を入れました')}}
+$('#addBtn').onclick=()=>openAdd(WEEKS[week].today<0?0:WEEKS[week].today,null);
+$('#pBody').addEventListener('click',e=>{const m=e.target.closest('[data-mk]');if(m){closePanel();setDoc(m.dataset.mk);go('doc');return}
+ const c=e.target.closest('[data-cust]');if(c)openCust(c.dataset.cust)});
+
+/* ---------------- 商談準備 ---------------- */
+const PMAP={A:['選果ライン'],B:['粉体原料計量システム','計量配合プラント'],C:['トラックスケール'],D:['薬品計量装置','粉体原料計量システム'],E:['フルオートドライヤー'],F:['選果ライン']};
+const CASE={'薬品計量装置':'化学メーカー様','粉体原料計量システム':'食品工場様','計量配合プラント':'飼料メーカー様','トラックスケール':'産業廃棄物処理場様','選果ライン':'県内の選果場様','フルオートドライヤー':'ライスセンター様','キャリスター':'精米工場様'};
+$('#dCust').innerHTML=CUST.map(c=>`<option value="${c.id}">${c.name}${c.dept?'（'+c.dept+'）':''}</option>`).join('');
+$('#dProd').innerHTML=PRODUCTS.map(p=>`<button data-p="${p}">${p}</button>`).join('');
+$('#dProd').onclick=e=>{const b=e.target.closest('button');if(b)b.classList.toggle('on')};
+$('#dTone').onclick=e=>{const b=e.target.closest('button');if(b)document.querySelectorAll('#dTone button').forEach(x=>x.classList.toggle('on',x===b))};
+$('#dCust').onchange=()=>setDoc($('#dCust').value);
+function setDoc(id){const c=cust(id);$('#dCust').value=id;$('#dMemo').value=c.memo;
+ document.querySelectorAll('#dProd button').forEach(b=>b.classList.toggle('on',PMAP[id].includes(b.dataset.p)));
+ $('#dSt').textContent='まだ作成していません';$('#dSt').className='st';
+ $('#dOut').innerHTML='<div class="empty">「資料をつくる」を押すと、'+c.name+'様向けの下書きを組み立てます。</div>'}
+setDoc('D');
+
+let slides=[];
+$('#mkBtn').onclick=async()=>{
+ const c=cust($('#dCust').value);const prods=[...document.querySelectorAll('#dProd .on')].map(b=>b.dataset.p);
+ if(!prods.length){toast('ご紹介する製品を1つ以上選んでください');return}
+ const memo=$('#dMemo').value.split('\n').map(s=>s.replace(/^[・\-\s]+/,'').trim()).filter(Boolean);
+ const short=$('#dTone .on').dataset.t==='short';
+ $('#mkBtn').disabled=true;$('#dSt').textContent='作成中…';$('#dSt').className='st';
+ const st=['商談メモからお困りごとを整理','製品カタログから「'+prods.join('」「')+'」の情報を読み込み','同じ業界の導入事例を探しています','スライドに組み立てています'];
+ $('#dOut').innerHTML='<ol class="steps">'+st.map(s=>`<li>${esc(s)}</li>`).join('')+'</ol>';
+ const lis=document.querySelectorAll('.steps li');
+ for(let i=0;i<lis.length;i++){lis[i].className='run';await new Promise(r=>setTimeout(r,650));lis[i].className='done'}
+ slides=[
+  {cover:1,t:`${c.name}様　ご提案資料`,s:`${prods.join('・')}のご紹介　｜　近江度量衡株式会社　営業部`},
+  {t:'いま、お困りのこと',ul:memo.length?memo:['（メモが空です）']},
+  ...prods.map(p=>({t:`${p}のご紹介`,ul:['できること：計量の自動化と記録の一元化','御社の'+(memo[0]||'課題')+'に対して','（製品カタログの写真が入ります）'],ph:'製品写真'})),
+  {t:'計量の記録を、自動で残す',ul:['計量結果をそのままデータで保存','紙の記録・転記の手間をなくす','監査・品質管理の資料にそのまま使える'],ph:'画面のイメージ'},
+  {t:'同じ業界での導入事例',ul:prods.map(p=>`${CASE[p]}：${p}を導入`),ph:'事例写真'},
+  {t:'導入までの流れ',ul:['現地で計量の流れを確認','仕様のご提案・お見積','製作・据え付け・試運転','稼働後の点検・保守']}
+ ];
+ if(short)slides=[slides[0],slides[1],slides[2],slides[slides.length-1]];
+ $('#dOut').innerHTML='<div class="sl" id="sl">'+slides.map((s,i)=>slideHTML(s,i)).join('')+'</div>'+
+  `<div class="chk" id="chk"><p><b>担当者の確認待ち</b>内容を確認して「確定」すると、お客様にお渡しできる形（PDF）になります。スライドを押すと大きく見られます。</p><button class="btn line" id="reBtn">作り直す</button><button class="btn" id="okBtn">確定する</button></div>`;
+ document.querySelectorAll('#sl .s').forEach((el,i)=>setTimeout(()=>el.classList.add('in'),90*i));
+ $('#dSt').textContent=`✓ ${slides.length}枚 作成しました`;$('#dSt').className='st ok';$('#mkBtn').disabled=false;
+ $('#reBtn').onclick=()=>$('#mkBtn').click();
+ $('#okBtn').onclick=()=>{$('#chk').className='chk ok';$('#chk').innerHTML=`<p><b>確定しました</b>${c.name}様の取引先カードに資料を保存しました（見本のため実際の保存・PDF化はしません）。</p>`;toast('資料を確定しました')};
+};
+function slideHTML(s,i){
+ if(s.cover)return `<button class="s cover" data-i="${i}"><span class="n">${i+1}</span><b>${esc(s.t)}</b><small>${esc(s.s)}</small></button>`;
+ return `<button class="s" data-i="${i}"><span class="n">${i+1}</span><b>${esc(s.t)}</b><ul>${s.ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${s.ph?`<div class="ph">${s.ph}</div>`:''}</button>`}
+$('#dOut').addEventListener('click',e=>{const s=e.target.closest('.s');if(!s)return;
+ $('#zoom').innerHTML=slideHTML(slides[+s.dataset.i],+s.dataset.i).replace('<button','<div').replace(/<\/button>$/,'</div>');
+ $('#zoom').querySelector('.s').classList.add('in');$('#zoom').classList.add('on')});
+$('#zoom').onclick=()=>$('#zoom').classList.remove('on');
+
+render();
+})();
+</script>
+</body>
+</html>
