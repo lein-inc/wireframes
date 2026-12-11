@@ -13,6 +13,9 @@ rsync -a --delete --exclude='_src/' --exclude='_shot/' --exclude='_build.py' --e
 # 近江 ご提案7（デジタル化・AI活用）画面モックアップ（12/11・架空データの動作見本）
 rsync -a --delete --exclude='.DS_Store' \
   /Users/apple/site/oumidoryoukou/proposal7 ./oumidoryoukou/
+# 近江 ご提案7 v2（営業＋人事・採用／総務）（12/12）
+rsync -a --delete --exclude='.DS_Store' \
+  /Users/apple/site/oumidoryoukou/proposal7-v2 ./oumidoryoukou/
 # belife（BELIEF inc. 不動産買取LP）— wp-export/バックアップは公開対象外
 rsync -a --delete --exclude='wp-export/' --exclude='*.bak_*' --exclude='.DS_Store' \
   /Users/apple/site/belife ./
